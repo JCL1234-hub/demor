@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earning App - User Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- AUTHENTICATION SECTION -->
+    <div id="authContainer" class="auth-container">
+        <div class="auth-card">
+            <h1>Earning App</h1>
+            
+            <!-- Tab Navigation -->
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">LOGIN</button>
+                <button class="tab-btn" onclick="switchTab('signup')">SIGNUP</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div id="loginTab" class="tab-content active">
+                <form onsubmit="loginUser(event)">
+                    <div class="form-group">
+                        <label>Gmail</label>
+                        <input type="email" id="loginEmail" placeholder="your@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn-gradient">Login</button>
+                    <p id="loginError" class="error-message"></p>
+                </form>
+                <p class="auth-link" onclick="switchTab('signup')">Don't have account? Create one</p>
+            </div>
+
+            <!-- SIGNUP FORM -->
+            <div id="signupTab" class="tab-content">
+                <form onsubmit="signupUser(event)">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="signupUsername" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gmail</label>
+                        <input type="email" id="signupEmail" placeholder="your@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" placeholder="Enter password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Referral Code (Optional)</label>
+                        <input type="text" id="referralCode" placeholder="Enter referral code">
+                    </div>
+                    <button type="submit" class="btn-gradient">Create Account</button>
+                    <p id="signupError" class="error-message"></p>
+                </form>
+                <p class="auth-link" onclick="switchTab('login')">Already have account? Login</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP SECTION -->
+    <div id="appContainer" class="app-container" style="display:none;">
+        
+        <!-- HOME PAGE -->
+        <div id="homePage" class="page active">
+            <div class="top-bar">
+                <div class="user-info">
+                    <img id="userPhoto" src="https://ui-avatars.com/api/?name=User" alt="User" class="user-avatar">
+                    <span id="userName" class="username">User</span>
+                </div>
+                <div class="coin-balance" onclick="goToPage('withdrawalPage')">
+                    <span id="coinBalance">0</span> 💰
+                </div>
+            </div>
+
+            <div class="page-content">
+                <h2>Quick Earn Options</h2>
+                
+                <div class="quick-options-grid">
+                    <!-- Quiz Play -->
+                    <div class="option-card" onclick="goToPage('quizPage')">
+                        <div class="option-icon">📝</div>
+                        <div class="option-name">Quiz Play</div>
+                        <div class="option-reward">+25 coins</div>
+                    </div>
+
+                    <!-- Spin Wheel -->
+                    <div class="option-card" onclick="goToPage('spinPage')">
+                        <div class="option-icon">🎡</div>
+                        <div class="option-name">Spin Wheel</div>
+                        <div class="option-reward">Random Reward</div>
+                    </div>
+
+                    <!-- Scratch Card -->
+                    <div class="option-card" onclick="goToPage('scratchPage')">
+                        <div class="option-icon">🎫</div>
+                        <div class="option-name">Scratch Earn</div>
+                        <div class="option-reward">+25 coins</div>
+                    </div>
+
+                    <!-- CAPTCHA Task -->
+                    <div class="option-card" onclick="goToPage('captchaPage')">
+                        <div class="option-icon">🔐</div>
+                        <div class="option-name">CAPTCHA Task</div>
+                        <div class="option-reward">+25 coins</div>
+                    </div>
+
+                    <!-- Referral -->
+                    <div class="option-card" onclick="goToPage('referralPage')">
+                        <div class="option-icon">👥</div>
+                        <div class="option-name">Referral</div>
+                        <div class="option-reward">+50 coins</div>
+                    </div>
+
+                    <!-- Daily Bonus -->
+                    <div class="option-card" onclick="goToPage('dailyPage')">
+                        <div class="option-icon">🎁</div>
+                        <div class="option-name">Daily Bonus</div>
+                        <div class="option-reward">Once/24h</div>
+                    </div>
+
+                    <!-- Coupon Code -->
+                    <div class="option-card" onclick="goToPage('couponPage')">
+                        <div class="option-icon">🎟️</div>
+                        <div class="option-name">Coupon Code</div>
+                        <div class="option-reward">Reward varies</div>
+                    </div>
+
+                    <!-- Join Telegram -->
+                    <div class="option-card" onclick="window.open('https://t.me/jcodeslab', '_blank')">
+                        <div class="option-icon">📱</div>
+                        <div class="option-name">Join Telegram</div>
+                        <div class="option-reward">Updates</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ PAGE -->
+        <div id="quizPage" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goToPage('homePage')">← Back</button>
+                <h2>Math Quiz</h2>
+            </div>
+            <div class="page-content quiz-container">
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <button class="btn-gradient" onclick="submitQuiz()">Submit Answer</button>
+                <p id="quizMessage" class="info-message"></p>
+            </div>
+        </div>
+
+        <!-- SPIN WHEEL PAGE -->
+        <div id="spinPage" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goToPage('homePage')">← Back</button>
+                <h2>Spin Wheel</h2>
+            </div>
+            <div class="page-content spin-container">
+                <div class="spin-wheel" id="spinWheel">
+                    <div class="spin-segment" style="--i:0">100</div>
+                    <div class="spin-segment" style="--i:1">50</div>
+                    <div class="spin-segment" style="--i:2">75</div>
+                    <div class="spin-segment" style="--i:3">25</div>
+                    <div class="spin-segment" style="--i:4">150</div>
+                    <div class="spin-segment" style="--i:5">100</div>
+                    <div class="spin-segment" style="--i:6">60</div>
+                    <div class="spin-segment" style="--i:7">80</div>
+                </div>
+                <button class="btn-gradient spin-btn" onclick="spinWheel()">SPIN</button>
+                <p id="spinReward" class="info-message"></p>
+            </div>
+        </div>
+
+        <!-- SCRATCH CARD PAGE -->
+        <div id="scratchPage" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goToPage('homePage')">← Back</button>
+                <h2>Scratch Card</h2>
+            </div>
+            <div class="page-content scratch-container">
+                <canvas id="scratchCanvas" class="scratch-card"></canvas>
+                <div id="scratchReward" class="scratch-reward">25 Coins</div>
+                <p class="info-message">Scratch 35% to reveal reward</p>
+            </div>
+        </div>
+
+        <!-- CAPTCHA PAGE -->
+        <div id="captchaPage" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goToPage('homePage')">← Back</button>
+                <h2>CAPTCHA Task</h2>
+            </div>
+            <div class="page-content captcha-container">
+                <div class="captcha-box">
+                    <canvas id="captchaCanvas" class="captcha-image"></canvas>
+                </div>
+                <input type="text" id="captchaInput" placeholder="Enter code above" class="captcha-input">
+                <button class="btn-gradient" onclick="verifyCaptcha()">Verify</button>
+                <p id="captchaMessage" class="info-message"></p>
+            </div>
+        </div>
+
+        <!-- REFERRAL PAGE -->
+        <div id="referralPage" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goToPage('homePage')">← Back</button>
+                <h2>Referral Program</h2>
+            </div>
+            <div class="page-content referral-container">
+                <div class="referral-box">
+                    <h3>Your Referral Code</h3>
+                    <div class="referral-code-display">
+                        <span id="referralCodeDisplay">user123</span>
+                        <button class="copy-btn" onclick="copyReferralCode()">📋 Copy</button>
+                    </div>
+                    <p class="info-text">Share with friends and earn coins!</p>
+                </div>
+
+                <div class="referral-link-box">
+                    <h3>Referral Link</h3>
+                    <div class="referral-link-display">
+                        <input type="text" id="referralLink" readonly class="referral-link-input">
+                        <button class="copy-btn" onclick="copyReferralLink()">📋 Copy</button>
+                    </div>
+                </div>
+
+                <div class="referral-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalReferrals">0</div>
+                        <div class="stat-label">Total Referrals</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="referralCoins">0</div>
+                        <div class="stat-label">Coins Earned</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAILY BONUS PAGE -->
+        <div id="dailyPage" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goToPage('homePage')">← Back</button>
+                <h2>Daily Bonus</h2>
+            </div>
+            <div class="page-content daily-container">
+                <div class="daily-box">
+                    <div class="daily-icon">🎁</div>
+                    <h3>Daily Check-in Bonus</h3>
+                    <p id="dailyBonusMessage">Click below to get your daily bonus</p>
+                    <button class="btn-gradient" onclick="claimDailyBonus()">Get Bonus</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- COUPON PAGE -->
+        <div id="couponPage" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goToPage('homePage')">← Back</button>
+                <h2>Coupon Code</h2>
+            </div>
+            <div class="page-content coupon-container">
+                <div class="coupon-box">
+                    <h3>Enter Coupon Code</h3>
+                    <input type="text" id="couponInput" placeholder="4-letter code" maxlength="4" class="coupon-input">
+                    <button class="btn-gradient" onclick="applyCoupon()">Add Coupon</button>
+                    <p id="couponMessage" class="info-message"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- WITHDRAWAL PAGE -->
+        <div id="withdrawalPage" class="page">
+            <div class="page-header">
+                <h2>Withdrawal</h2>
+            </div>
+            <div class="page-content withdrawal-container">
+                <div class="balance-box">
+                    <h3>Total Coin Balance</h3>
+                    <div class="large-balance" id="withdrawalBalance">0</div>
+                    <button class="btn-secondary" onclick="viewWithdrawalHistory()">View History</button>
+                </div>
+
+                <h3 style="margin-top: 30px;">Select Withdrawal Method</h3>
+                
+                <div class="withdrawal-methods">
+                    <!-- Google Pay -->
+                    <div class="method-card" onclick="selectWithdrawalMethod('googlepay')">
+                        <img src="https://i.ibb.co/nsf2NY5p/download-14.png" alt="Google Pay">
+                        <div class="method-name">Google Pay</div>
+                    </div>
+
+                    <!-- UPI Pay -->
+                    <div class="method-card" onclick="selectWithdrawalMethod('upi')">
+                        <img src="https://i.ibb.co/5WybwgH0/download-13.png" alt="UPI Pay">
+                        <div class="method-name">UPI Pay</div>
+                    </div>
+
+                    <!-- Amazon -->
+                    <div class="method-card" onclick="selectWithdrawalMethod('amazon')">
+                        <img src="https://i.ibb.co/G4P7FkS7/download.jpg" alt="Amazon Gift">
+                        <div class="method-name">Amazon Gift</div>
+                    </div>
+
+                    <!-- Flipkart -->
+                    <div class="method-card" onclick="selectWithdrawalMethod('flipkart')">
+                        <img src="https://i.ibb.co/CsXfZbfY/download-1.jpg" alt="Flipkart Gift">
+                        <div class="method-name">Flipkart Gift</div>
+                    </div>
+                </div>
+
+                <!-- Coin Options -->
+                <div id="coinOptions" class="coin-options" style="display:none;">
+                    <h3>Select Amount</h3>
+                    <div class="coin-grid" id="coinGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WITHDRAWAL HISTORY PAGE -->
+        <div id="historyPage" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goToPage('withdrawalPage')">← Back</button>
+                <h2>Withdrawal History</h2>
+            </div>
+            <div class="page-content history-container">
+                <div class="history-tabs">
+                    <button class="history-tab-btn active" onclick="filterWithdrawals('approved')">Approved</button>
+                    <button class="history-tab-btn" onclick="filterWithdrawals('rejected')">Rejected</button>
+                    <button class="history-tab-btn" onclick="filterWithdrawals('pending')">Pending</button>
+                </div>
+                <div id="withdrawalHistoryList" class="withdrawal-history-list"></div>
+            </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div id="profilePage" class="page">
+            <div class="page-content profile-container">
+                <div class="profile-header">
+                    <img id="profilePhoto" src="https://ui-avatars.com/api/?name=User" alt="User" class="profile-avatar">
+                    <h2 id="profileName">Username</h2>
+                </div>
+
+                <div class="profile-info">
+                    <div class="info-item">
+                        <span class="info-label">Email</span>
+                        <span id="profileEmail" class="info-value">user@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Total Coins</span>
+                        <span id="profileCoin" class="info-value">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Total Withdrawn</span>
+                        <span id="profileWithdrawn" class="info-value">₹0</span>
+                    </div>
+                </div>
+
+                <div class="profile-options">
+                    <button class="option-btn" onclick="toggleDarkMode()">🌓 Dark/Light Mode</button>
+                    <button class="option-btn" onclick="window.open('https://example.com/privacy', '_blank')">📋 Privacy Policy</button>
+                    <button class="option-btn" onclick="window.open('https://t.me/jcodeslab', '_blank')">📱 Join Telegram</button>
+                    <button class="option-btn" onclick="resetPassword()">🔑 Reset Password</button>
+                    <button class="option-btn logout" onclick="logoutUser()">🚪 Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RAFFLES PAGE -->
+        <div id="rafflesPage" class="page">
+            <div class="page-content raffles-container">
+                <h2>Raffles & Contests</h2>
+                <p class="info-text">Coming Soon...</p>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <div class="bottom-nav">
+            <button class="nav-btn active" onclick="goToPage('homePage')">🏠 Home</button>
+            <button class="nav-btn" onclick="goToPage('rafflesPage')">🎲 Raffles</button>
+            <button class="nav-btn" onclick="goToPage('withdrawalPage')">💳 Withdrawal</button>
+            <button class="nav-btn" onclick="goToPage('profilePage')">👤 Profile</button>
+        </div>
+    </div>
+
+    <!-- WITHDRAWAL CONFIRMATION MODAL -->
+    <div id="withdrawalModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeWithdrawalModal()">×</button>
+            <h3>Confirm Withdrawal</h3>
+            <p id="withdrawalDetails"></p>
+            <div id="withdrawalInputs"></div>
+            <button class="btn-gradient" onclick="submitWithdrawal()">Confirm</button>
+        </div>
+    </div>
+
+    <!-- AD CONTAINERS -->
+    <div id="bannerAdContainer"></div>
+    <div id="rewardAdContainer"></div>
+
+    <script src="firebase.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
